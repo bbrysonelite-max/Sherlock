@@ -37,7 +37,32 @@ cd ~/sherlock && git pull
 uv tool install --python 3.12 --reinstall ~/sherlock
 ```
 
-## Common usage
+## `osint` wrapper (recommended quick path)
+
+A convenience wrapper is installed alongside Sherlock. Source of truth:
+`~/sherlock/scripts/osint`, symlinked to `~/.local/bin/osint` (on PATH).
+
+```bash
+osint <username> [username2 ...] [extra sherlock flags]
+```
+
+It runs Sherlock with `--print-found` (console shows only hits) and `--csv`,
+and **always saves `<username>.csv`** into a results folder
+(default `~/osint-results`, override with the `OSINT_OUTDIR` env var).
+
+```bash
+osint johndoe                         # search, save ~/osint-results/johndoe.csv
+osint johndoe janedoe                 # multiple users, one csv each
+osint --site GitHub --site Reddit u   # limit sites (faster)
+OSINT_OUTDIR=~/cases/acme osint u     # custom output folder
+osint --help                          # usage
+```
+
+Note: plain `sherlock` v0.16 does **not** write a result file by default —
+that's why the wrapper adds `--csv`. The CSV columns are:
+`username,name,url_main,url_user,exists,http_status,response_time_s`.
+
+## Common usage (raw `sherlock`)
 
 ```bash
 # Multiple usernames at once
